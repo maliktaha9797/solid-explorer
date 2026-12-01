@@ -47,6 +47,7 @@ Open the address it prints. `npm run build` makes the single file, at `dist/inde
 - **Pick any edge or diagonal,** by clicking it on the model or from the lists. Hover over a line to see its length.
 - **20 right-angled triangles** across the seven solids. Pick one and it is shaded inside the solid, with the right angle marked and the angle you are finding labelled θ. The **Working** tab flattens it and shows the steps: Pythagoras for the side, then the angle with tan⁻¹, then a check with sin and cos.
 - **Hide answers for practice.** Every answer in the working becomes a `?`, including the ones inside √ and tan⁻¹. Students do the sum, then you switch it off to check.
+- **Practice mode.** The **Practice** tab asks for one length, such as "Find the length of AG". The student picks the three sides of the right-angled triangle that will give it, on the model or from the lists, and the app checks them and says what is wrong if they are not right. Then they type the length and the app checks that too, to two decimal places, and spots the usual slips. The length being asked for shows as `?` everywhere until it is answered. There are hints, and a button to show the triangle.
 - **Views and controls:** Iso, Front, Top and Right views. Rotate with a spin that carries on after a flick, move, and zoom by mouse, keyboard or touch.
 - **Phones and tablets.** The toolbar fits the screen, and the panel is a sheet under the 3D view that you can fold away. Held sideways, a phone keeps the panel beside the solid. One finger turns the solid, two fingers move and zoom it, and a tap picks a line.
 - **Light and dark.** It follows your device until you choose, and remembers your choice.
@@ -64,7 +65,7 @@ To set a problem from a textbook:
 2. **Say how it is defined.** Open the **Shape** tab, choose **Define by**, and pick the lengths the question gives you, for example "Base and slant height". Type the numbers and choose the units.
 3. **Rename the corners.** In **Corner letters**, type the letters the textbook uses. **Reset letters** puts them back.
 4. **Find the triangle.** Open the **Triangles** tab. It lists every right-angled triangle in the solid. Pick the one the question is about. It is shaded in the solid and the **Working** tab opens. Pick it again to put it away.
-5. **Practise.** In the **Working** tab, switch on **Hide answers for practice**. The sums stay, and the answers become `?`. Students work them out, and you switch it off to check.
+5. **Practise.** There are two ways. In the **Working** tab, switch on **Hide answers for practice**. The sums stay, and the answers become `?`. Students work them out, and you switch it off to check. Or open the **Practice** tab and press **Start practice**. It asks for a length, and the student has to find the right-angled triangle themselves, then work out the length. Every length it asks for is hidden until it is answered.
 
 Two tips for a lesson. The small arrow on the edge of the panel, or the `]` key, hides the panel so the solid fills the screen. The Lengths tab lists every edge and diagonal with its length, so you can pick several at once.
 
@@ -92,10 +93,12 @@ Be clear about this before you rely on it in a lesson.
 - **Tested:** Chrome on a Mac, at desktop width and at 390 pixels wide, both on the development server and on the single `index.html` opened from disk. The tests were run by scripts, with the 3D drawn by software rather than a graphics card. Versions 1.0.0 and 1.0.1 were only checked on a normal display, and a Retina screen (a pixel ratio of 2) showed the 3D view twice as big and out of place. That is fixed from 1.0.2. The scripts now check both a pixel ratio of 1 and of 2, using Chrome's emulation of a 2x display. Version 1.0.2 was also opened on a real 2x display with a real graphics card (the browser pane of a desktop app, on a Mac with an Apple M4 Pro chip). There the solid lined up with its labels, the axis arrows showed, and the zoom stayed put when the theme changed. That was a short look, not a run of the whole checklist. The behaviour was checked item by item against the original single-file prototype that this project was made from, except where the changelog says it was changed. The checklist is in [`docs/parity-checklist.md`](docs/parity-checklist.md). The record of that run is kept by the maintainer and is not in this repository.
 - **Not tested:** Safari and Firefox. They may well work, but nobody has checked.
 - **Touch and phones** were tested with emulated touch events on phone-sized screens in Chrome, 320, 360, 390 and 430 pixels wide, upright and held sideways, and on a tablet. They were not tested on a real phone or tablet, and Safari on an iPhone has not been tried.
+- **Practice mode** was run from start to finish by script in Chrome, at desktop width and at 390 pixels wide with emulated touch: finding the triangle, the hints, a wrong and a right answer, and the next question. It has not been tried by a student, or on a real phone.
 - **The maths** has automatic tests: every shape, every Define by mode, the triangle solver and the number formatting.
 
 ## Known limits
 
+- Practice asks for lengths only, not angles, and it does not remember where you were, so a reload starts it again. It asks only for lengths that the solid is not already defined by.
 - Typing a new size or choosing another shape puts the zoom back to the starting distance. Your rotation stays, and so does your zoom when you do anything else.
 - The keyboard shortcuts do not look for `Ctrl` or `Cmd`, so `Ctrl+R` (reload) also resets the view.
 

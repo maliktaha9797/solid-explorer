@@ -111,11 +111,28 @@ Run these on a phone, or in Chrome's DevTools with a phone chosen (with touch on
 - [ ] Held sideways (844 by 390), the toolbar is one row and the panel stays beside the 3D view
 - [ ] On a tablet (768 wide) the toolbar is one row and the panel is a sheet under the 3D view
 - [ ] The sheet's handle folds it away and brings it back, and with it folded away the whole solid is still in view
-- [ ] The tabs fit on one line each, even with the badge on Triangles, and the Define by list wraps under its label when the panel is narrow
+- [ ] The five tabs fit on one line each, even with the badges on Lengths and Triangles, and the Define by list wraps under its label when the panel is narrow
 - [ ] Buttons are at least 32 pixels wide and 40 high, tabs 48 high and number fields 44 high, and every field uses a text size of 16 pixels, so iOS does not zoom into the page when one is tapped
 - [ ] One finger turns the solid. Two fingers pinch to zoom and move it. A tap on or a little way from a line selects it, even if the finger moves up to 10 pixels. A tap on empty space selects nothing
 - [ ] On a phone with a notch or a home bar nothing is hidden under them
 - [ ] The status bar is one line, and the Working tab's triangle fits the width of the sheet
+
+## Practice
+
+The Practice tab is new since the prototype, so these are checked against how it is meant to work, not against the reference. Run them on a solid with questions, such as the default cuboid.
+
+- [ ] **Start practice** asks for one length, such as "Find the length of AG". The length is not one the solid is defined by, and it is not shown anywhere
+- [ ] While a question is open, its length shows as `?` on the model's label, in the hover label, in the Lengths tab and in the Working tab. The Triangles tab says practice is on and lists nothing
+- [ ] Picking three sides on the model, or in the Lengths tab, shows "Picked 3 of 3". **Check my triangle** says what is wrong for: too few or too many, lines that do not join up, no right angle, and a triangle that does not have the length asked for as its longest side
+- [ ] A right-angled triangle that the Triangles tab does not list is still accepted, as long as the length asked for is its longest side
+- [ ] **Hint** gives a nudge, and a second press picks two sides. **Show me** shows the triangle and carries on to the answer
+- [ ] The triangle that was found is shaded on the model, with the right angle marked and θ, and the working shows with every answer as `?`
+- [ ] A typed answer is right to two decimal places, and a comma works as the point. The message spots a square, two short sides added up, a rounding slip, and text that is not a number
+- [ ] A right answer shows the working in full and the real length on the model. **Next question** carries on, and the last one offers **Start again**. **End practice** switches it off and everything shows again
+- [ ] Renaming a corner changes the letters in the question, the messages and the working. A new unit changes the unit in the answer box
+- [ ] Choosing another shape, or another way to define it, starts the questions again. New sizes keep them, unless the length asked for is now given
+- [ ] A reload starts with practice off
+- [ ] It works on a phone: five tabs fit on one line, the buttons are large enough to tap, and the answer box does not make an iPhone zoom into the page
 
 ## Common mistakes
 

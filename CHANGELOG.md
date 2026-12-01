@@ -7,6 +7,28 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **Practice mode.** A new **Practice** tab asks for one length of the solid, such as "Find the
+  length of AG", and the student finds the right-angled triangle that gives it before the working
+  is shown:
+  - they pick the three sides of the triangle, on the model or in the Lengths tab, and press
+    **Check my triangle**. The app checks that the three lines join up, that they make a right
+    angle, and that the length asked for is the longest side. Any such triangle counts, even one
+    the Triangles tab does not list;
+  - the message says what is wrong, for example that the corner is not square, or that the length
+    is a short side. **Hint** gives a nudge and then picks two sides for them, and **Show me** gives
+    the triangle;
+  - they then type the length. It is right to two decimal places, and the message spots the usual
+    slips: giving the square, adding the two short sides, or rounding;
+  - while a question is open its length shows as `?` on the model, in the hover label, in the
+    Lengths tab and in the working, and the Triangles tab is hidden, so the answer is nowhere on
+    the screen. When the question is done, the full working shows and **Next question** carries on;
+  - the questions are the longest sides of the solid's triangles that are not already given, in a
+    random order. A new shape or a new way to define it starts the questions again. Renamed corners
+    and the units are followed everywhere. Practice is not saved, so a reload starts it again.
+  - Questions ask for lengths only. Angles are a possible later addition.
+
 ## [1.0.3] - 2026-11-16
 
 ### Fixed
