@@ -472,6 +472,17 @@ describe('hover', () => {
     expect(t.tipEl.style.top).toBe(p.y - RECT.top + 'px');
   });
 
+  it('hides the length being asked for in practice, and no other', () => {
+    const practice = { order: ['AB', 'AG'], pos: 0, stage: 'find', tri: null, note: null };
+    const t = setup({ practice });
+    const p = t.mid('A', 'B');
+    t.move({ clientX: p.x, clientY: p.y });
+    expect(t.tipEl.textContent).toBe('BA = ?');
+    t.state.set({ practice: { ...practice, pos: 1 } });
+    t.move({ clientX: p.x + 1, clientY: p.y });
+    expect(t.tipEl.textContent).toBe('BA = 8 cm');
+  });
+
   it('uses the current letters and unit', () => {
     const t = setup({ renames: { A: 'P', B: 'q' }, unit: 'mm' });
     const p = t.mid('A', 'B');

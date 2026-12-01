@@ -5,12 +5,12 @@
 //
 // The Hide answers switch itself is bound in ui/panel.js; this module only reads state.toggles.hide.
 //
-// State read:    shapeKey, dimVals, triIdx, renames, unit, toggles.hide
+// State read:    shapeKey, dimVals, triIdx, renames, unit, toggles.hide, practice (a question that is
+//                open keeps the answers hidden, and the triangle found in practice shows here too)
 import '../styles/panel.css';
-import { solveRightTriangle } from '../geometry/solver.js';
-import { fmt, deg, nm, tx } from '../format.js';
+import { activeTriangle, practiceHides } from '../practice.js';
 import { builtFor } from './built.js';
-import { flatTriangleSvg } from './flat-triangle.js';
+import { sheetHtml } from './sheet.js';
 import { watch } from './watch.js';
 
 const $ = (s) => document.querySelector(s);
@@ -19,43 +19,24 @@ export function mount(state) {
   function render(s) {
     const el = $('#working');
     const built = builtFor(s);
-    const tri = built.tris[s.triIdx];
+    const tri = activeTriangle(s, built);
     if (!tri) {
       el.innerHTML = `<div class="empty"><b>No triangle selected</b>Open the Triangles tab and choose one to see the Pythagoras and trigonometry working here.</div>`;
       return;
     }
-    const unit = s.unit;
-    const [Pn, Qn, Rn] = tri.pts.map((n) => nm(s.renames, n));
-    const { adj, opp, hyp, theta } = solveRightTriangle(
-      built.verts[tri.pts[0]],
-      built.verts[tri.pts[1]],
-      built.verts[tri.pts[2]],
-    );
-    const hide = s.toggles.hide;
-    const A = (t) => (hide ? `<span class="hid">?</span>` : `<span class="ans mono">${t}</span>`);
-    const svg = flatTriangleSvg({ Pn, Qn, Rn, adj, opp, hyp, theta, hide });
-    el.innerHTML = `<div class="sheet">
-      <div class="hd"><b>Triangle ${Pn}${Qn}${Rn}</b><span>Right angle at ${Qn}</span></div>
-      <div class="bd">${svg}
-        <p class="sub" style="margin:0 0 6px">${tx(s.renames, tri.note)}</p>
-        <div class="step"><h4>Pythagoras</h4>
-          ${Pn}${Rn}² = ${Pn}${Qn}² + ${Qn}${Rn}²<br>
-          ${Pn}${Rn}² = ${fmt(adj)}² + ${fmt(opp)}² = ${A(fmt(adj * adj) + ' + ' + fmt(opp * opp) + ' = ' + fmt(hyp * hyp))}<br>
-          ${Pn}${Rn} = √${hide ? '?' : fmt(hyp * hyp)} = ${A(fmt(hyp) + ' ' + unit)}
-        </div>
-        <div class="step"><h4>Trigonometry, angle θ at ${Pn}</h4>
-          opposite ${Qn}${Rn} = ${fmt(opp)}, adjacent ${Pn}${Qn} = ${fmt(adj)}<br>
-          tan θ = ${fmt(opp)} ÷ ${fmt(adj)} = ${A(fmt(opp / adj))}<br>
-          θ = tan⁻¹(${hide ? '?' : fmt(opp / adj)}) = ${A(deg(theta))}
-        </div>
-        <div class="step"><h4>Check with sin and cos</h4>
-          sin θ = ${fmt(opp)} ÷ ${hide ? '?' : fmt(hyp)} = ${A(fmt(opp / hyp))}<br>
-          cos θ = ${fmt(adj)} ÷ ${hide ? '?' : fmt(hyp)} = ${A(fmt(adj / hyp))}
-        </div>
-      </div></div>`;
+    el.innerHTML = sheetHtml({
+      built,
+      tri,
+      renames: s.renames,
+      unit: s.unit,
+      hide: s.toggles.hide || practiceHides(s),
+    });
   }
 
-  const onState = watch(['shapeKey', 'dimVals', 'triIdx', 'renames', 'unit', 'toggles'], render);
+  const onState = watch(
+    ['shapeKey', 'dimVals', 'triIdx', 'renames', 'unit', 'toggles', 'practice'],
+    render,
+  );
   onState(state.get());
   state.subscribe(onState);
 }

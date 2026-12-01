@@ -21,6 +21,7 @@ import { fmt, nm } from '../format.js';
 import { buildShape } from '../shapes/index.js';
 import { fanTriangulate, uniqueEdges } from '../shapes/helpers.js';
 import { edgeKey } from '../geometry/diagonals.js';
+import { activeTriangle, maskedKey } from '../practice.js';
 
 const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 
@@ -292,7 +293,7 @@ function circleLine(y, r, color) {
 // ctx  { model, env, colours, groundTex }: the two groups to refill, the theme colours, and the
 //      shared ground texture
 export function rebuild(s, { model, env, colours, groundTex }) {
-  const { shapeKey, dimVals, entered, modeIdx, triIdx, hiEdges, renames, unit, toggles } = s;
+  const { shapeKey, dimVals, entered, modeIdx, hiEdges, renames, unit, toggles } = s;
   const built = buildShape(shapeKey, dimVals);
   const verts = built.verts;
   clear(model);
@@ -307,6 +308,7 @@ export function rebuild(s, { model, env, colours, groundTex }) {
   const thick = maxDim * 0.008;
   const { ink, accent, teal, blue } = colours;
   const showFaces = toggles.faces;
+  const masked = maskedKey(s);
 
   // Environment
   const minY = Math.min(...Object.values(verts).map((p) => p[1]));
@@ -360,9 +362,11 @@ export function rebuild(s, { model, env, colours, groundTex }) {
     if (!hiEdges.has(k)) return;
     model.add(tube(verts[a], verts[b], teal, thick * 1.3));
     if (showDims && dimKeys.has(k)) return;
+    // the length being asked for in practice shows as ? until it is answered
+    const length = masked === k ? '?' : `${fmt(V(verts[a]).distanceTo(V(verts[b])))} ${unit}`;
     labelItems.push({
       pos: lengthLabelPos(verts[a], verts[b], maxDim),
-      text: `${nm(renames, a)}${nm(renames, b)} = ${fmt(V(verts[a]).distanceTo(V(verts[b])))} ${unit}`,
+      text: `${nm(renames, a)}${nm(renames, b)} = ${length}`,
       cls: 'len',
     });
   });
@@ -390,7 +394,7 @@ export function rebuild(s, { model, env, colours, groundTex }) {
   }
 
   // Triangle
-  const tri = built.tris[triIdx];
+  const tri = activeTriangle(s, built);
   if (tri) {
     const [P, Q, R] = tri.pts.map((n) => verts[n]);
     const tg = new THREE.BufferGeometry().setFromPoints([V(P), V(Q), V(R)]);

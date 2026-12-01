@@ -24,11 +24,14 @@
 // Fields the prototype kept in module variables or read back from the DOM (Phase 4, decisions D-024):
 //   lastGood     the last valid canonical dims, used when an input is invalid. Cleared on shape change.
 //   dimError     the red message under the dimension fields, or null. Written with entered and dimVals.
-//   tab          the active panel tab: 'shape' | 'lengths' | 'tri' | 'working'. Not persisted.
+//   tab          the active panel tab: 'shape' | 'lengths' | 'tri' | 'working' | 'practice'. Not persisted.
 //   view         'iso' | 'front' | 'top' | 'right', or null after a manual rotate. Written by the scene.
 //   dragTool     'rotate' | 'pan'. Written by the toolbar, read by the scene's pointer controls.
 //   systemDark   whether the system prefers dark. Written by the toolbar, so the scene can recolour
 //                when the system setting changes while theme is null.
+//   practice     null, or the state of a practice session: see practice.js. Written by the Practice tab,
+//                read by the model (which hides the length being asked for), the Lengths, Triangles and
+//                Working tabs and the pointer controls. Not persisted.
 //
 // entered, dimVals, lastGood and dimError always change together with shapeKey and modeIdx, in one
 // set(), so no subscriber sees a shape paired with another shape's dimensions. Mount ui/dims.js
@@ -50,6 +53,7 @@ export function createState(overrides = {}) {
     unit: 'cm',
     toggles: { ...DEFAULT_TOGGLES },
     tab: 'shape',
+    practice: null,
     panelOpen: true,
     theme: null,
     systemDark: false,

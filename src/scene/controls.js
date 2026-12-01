@@ -13,6 +13,7 @@
 // (through setView, null after a manual rotate). It never writes from the render loop.
 import * as THREE from 'three';
 import { fmt, nm } from '../format.js';
+import { maskedKey } from '../practice.js';
 
 // Radians of rotation per pixel of drag.
 export const ROTATE_PER_PX = 0.0075;
@@ -157,9 +158,13 @@ export function createControls({
       const h = pick(e.clientX, e.clientY);
       canvas.classList.toggle('pick', !!h);
       if (h) {
-        const { renames, unit } = state.get(),
+        const s = state.get(),
+          { renames, unit } = s,
           { verts } = getModel().built;
-        tipEl.textContent = `${nm(renames, h.a)}${nm(renames, h.b)} = ${fmt(V(verts[h.a]).distanceTo(V(verts[h.b])))} ${unit}`;
+        // the length being asked for in practice stays hidden
+        const length =
+          maskedKey(s) === h.k ? '?' : `${fmt(V(verts[h.a]).distanceTo(V(verts[h.b])))} ${unit}`;
+        tipEl.textContent = `${nm(renames, h.a)}${nm(renames, h.b)} = ${length}`;
         tipEl.style.display = 'block';
         const r = canvas.getBoundingClientRect();
         tipEl.style.left = e.clientX - r.left + 'px';

@@ -2,11 +2,12 @@
 // A chip toggles the same selection as clicking the line on the model, and shows its length
 // once selected. Also writes the badge on the Lengths tab.
 //
-// State read:    shapeKey, dimVals, hiEdges, renames
+// State read:    shapeKey, dimVals, hiEdges, renames, practice (the length being asked for shows as ?)
 // State written: hiEdges, through state.toggleEdge
 import '../styles/panel.css';
 import { edgeKey } from '../geometry/diagonals.js';
 import { fmt, nm } from '../format.js';
+import { maskedKey } from '../practice.js';
 import { builtFor, dist } from './built.js';
 import { watch } from './watch.js';
 
@@ -14,6 +15,7 @@ const $ = (s) => document.querySelector(s);
 
 export function mount(state) {
   function fill(el, list, s, built) {
+    const masked = maskedKey(s);
     el.innerHTML = '';
     list.forEach(([a, b]) => {
       const k = edgeKey(a, b);
@@ -22,7 +24,7 @@ export function mount(state) {
       btn.innerHTML =
         `<span>${nm(s.renames, a)}${nm(s.renames, b)}</span>` +
         (s.hiEdges.has(k)
-          ? `<span class="v mono">${fmt(dist(built.verts[a], built.verts[b]))}</span>`
+          ? `<span class="v mono">${masked === k ? '?' : fmt(dist(built.verts[a], built.verts[b]))}</span>`
           : '');
       btn.setAttribute('aria-pressed', s.hiEdges.has(k));
       btn.addEventListener('click', () => state.toggleEdge(k));
@@ -39,7 +41,7 @@ export function mount(state) {
     $('#bLen').textContent = s.hiEdges.size || '';
   }
 
-  const onState = watch(['shapeKey', 'dimVals', 'hiEdges', 'renames'], render);
+  const onState = watch(['shapeKey', 'dimVals', 'hiEdges', 'renames', 'practice'], render);
   onState(state.get());
   state.subscribe(onState);
 }

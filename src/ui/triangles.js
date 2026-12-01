@@ -2,10 +2,12 @@
 // Selecting a card shades the triangle on the model and switches to the Working tab (opening the
 // panel if it is collapsed). Selecting the selected card again deselects it and stays on the tab.
 //
-// State read:    shapeKey, dimVals, triIdx, renames, panelOpen
+// State read:    shapeKey, dimVals, triIdx, renames, panelOpen, practice (the list is hidden while a
+//                practice question is open)
 // State written: triIdx, tab, panelOpen
 import '../styles/panel.css';
 import { nm, tx } from '../format.js';
+import { practiceHides } from '../practice.js';
 import { builtFor } from './built.js';
 import { watch } from './watch.js';
 
@@ -16,6 +18,12 @@ export function mount(state) {
     const built = builtFor(s);
     const el = $('#tris');
     el.innerHTML = '';
+    // While a practice question is open, this list would give the triangle away.
+    if (practiceHides(s)) {
+      el.innerHTML = `<div class="empty"><b>Practice is on</b>The triangles are hidden while a question is open. Finish the question, or end practice in the Practice tab, to see them.</div>`;
+      $('#bTri').textContent = '';
+      return;
+    }
     built.tris.forEach((t, i) => {
       const b = document.createElement('button');
       b.className = 'card';
@@ -35,7 +43,7 @@ export function mount(state) {
     $('#bTri').textContent = s.triIdx >= 0 ? '1' : '';
   }
 
-  const onState = watch(['shapeKey', 'dimVals', 'triIdx', 'renames'], render);
+  const onState = watch(['shapeKey', 'dimVals', 'triIdx', 'renames', 'practice'], render);
   onState(state.get());
   state.subscribe(onState);
 }

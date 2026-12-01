@@ -34,6 +34,7 @@ const REBUILD_KEYS = [
   'toggles',
   'theme',
   'systemDark',
+  'practice',
 ];
 
 export function mount(state) {

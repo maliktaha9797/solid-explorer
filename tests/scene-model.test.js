@@ -328,6 +328,64 @@ describe('rebuild: labels', () => {
     expect(r.labelItems.find((l) => l.text.startsWith('l ='))?.text).toBe('l = 8 mm');
   });
 
+  it('practice: the length being asked for shows as ? on its pill, and every other pill keeps its length', () => {
+    const practice = { order: ['AG', 'AC'], pos: 0, stage: 'find', tri: null };
+    const r = build(stateFor('cuboid', 0, { practice, hiEdges: new Set(['AG', 'AC']) }));
+    const pills = r.labelItems.filter((l) => l.cls === 'len').map((l) => l.text);
+    expect(pills.sort()).toEqual(['AC = 9.43 cm', 'AG = ?']);
+    // the answer is not in any label text
+    expect(JSON.stringify(r.labelItems)).not.toContain('10.25');
+  });
+
+  it('practice: the length shows again once the question is done, and with practice off', () => {
+    const hi = new Set(['AG']);
+    const done = { order: ['AG'], pos: 0, stage: 'done', tri: ['A', 'C', 'G'] };
+    expect(
+      build(stateFor('cuboid', 0, { practice: done, hiEdges: hi })).labelItems.find(
+        (l) => l.cls === 'len',
+      ).text,
+    ).toBe('AG = 10.25 cm');
+    expect(
+      build(stateFor('cuboid', 0, { practice: null, hiEdges: hi })).labelItems.find(
+        (l) => l.cls === 'len',
+      ).text,
+    ).toBe('AG = 10.25 cm');
+  });
+
+  it('practice: the question follows renamed corners', () => {
+    const practice = { order: ['AG'], pos: 0, stage: 'answer', tri: ['A', 'C', 'G'] };
+    const r = build(
+      stateFor('cuboid', 0, { practice, hiEdges: new Set(['AG']), renames: { A: 'P', G: 'ZZ' } }),
+    );
+    expect(r.labelItems.find((l) => l.cls === 'len').text).toBe('PZZ = ?');
+  });
+
+  it('practice: the triangle the student found is shaded like a chosen one', () => {
+    const plain = build(stateFor('cuboid'));
+    const practice = { order: ['AG'], pos: 0, stage: 'answer', tri: ['A', 'C', 'G'] };
+    const r = build(stateFor('cuboid', 0, { practice }));
+    expect(r.model.children.length - plain.model.children.length).toBe(1 + 3 + 2);
+    expect(r.labelItems.filter((l) => l.cls === 'theta')).toHaveLength(1);
+    expect(
+      r.labelItems
+        .filter((l) => l.cls === 'hot')
+        .map((l) => l.text)
+        .sort(),
+    ).toEqual(['A', 'C', 'G']);
+  });
+
+  it('practice: a triangle picked in the Triangles tab wins over the one found', () => {
+    const practice = { order: ['AG'], pos: 0, stage: 'answer', tri: ['A', 'C', 'G'] };
+    const r = build(stateFor('cuboid', 0, { practice, triIdx: 1 }));
+    const [P, Q, R] = r.built.tris[1].pts;
+    expect(
+      r.labelItems
+        .filter((l) => l.cls === 'hot')
+        .map((l) => l.text)
+        .sort(),
+    ).toEqual([P, Q, R].sort());
+  });
+
   it('a selected triangle adds its shading, three tubes, the marker, the arc, θ and hot corners', () => {
     const plain = build(stateFor('cuboid'));
     const r = build(stateFor('cuboid', 0, { triIdx: 1 }));

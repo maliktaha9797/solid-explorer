@@ -10,6 +10,7 @@ import { mount as mountPanel } from './ui/panel.js';
 import { mount as mountLengths } from './ui/lengths.js';
 import { mount as mountTriangles } from './ui/triangles.js';
 import { mount as mountWorking } from './ui/working.js';
+import { mount as mountPractice } from './ui/practice.js';
 import { mount as mountStatus } from './ui/status.js';
 import { mount as mountScene } from './scene/renderer.js';
 
@@ -34,5 +35,6 @@ mountPanel(state);
 mountLengths(state);
 mountTriangles(state);
 mountWorking(state);
+mountPractice(state);
 mountStatus(state);
 scene = mountScene(state);
